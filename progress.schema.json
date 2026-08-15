@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BuildProgress",
+  "type": "object",
+  "required": ["project", "phase", "phases", "tasks"],
+  "properties": {
+    "project": { "type": "string" },
+    "phase": { "type": "string" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "phase", "title", "status"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "phase": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "enum": ["todo", "in_progress", "done", "blocked"] },
+          "owner": { "type": ["string", "null"] },
+          "deps": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "array", "items": { "type": "string" } },
+          "startedAt": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "doneAt": { "type": "string" }
+        }
+      }
+    }
+  }
+}
